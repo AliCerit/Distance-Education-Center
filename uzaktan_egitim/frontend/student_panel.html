@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Öğrenci Portalı - Uzaktan Eğitim Merkezi</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c7c4d8; border-radius: 999px; }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      .print-full { padding-left: 0 !important; padding-top: 0 !important; }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-surface": "#283044",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container": "#eaedff",
+            "inverse-on-surface": "#eef0ff",
+            "primary-fixed": "#e2dfff",
+            "primary-container": "#4f46e5",
+            "surface-container-high": "#e2e7ff",
+            "error": "#ba1a1a",
+            "secondary": "#059669",
+            "on-secondary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#002113",
+            "on-secondary-container": "#00714d",
+            "primary": "#3525cd",
+            "on-surface-variant": "#464555",
+            "on-surface": "#131b2e",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary-fixed": "#0f0069",
+            "on-background": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "background": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed": "#6ffbbe",
+            "inverse-primary": "#c3c0ff",
+            "on-tertiary-container": "#ffd4a4",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface": "#faf8ff",
+            "on-error": "#ffffff",
+            "secondary-container": "#6cf8bb",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary": "#684000",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "surface-container-highest": "#dae2fd",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "outline-variant": "#c7c4d8",
+            "error-container": "#ffdad6",
+            "surface-variant": "#dae2fd",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#4d44e3",
+            "tertiary-container": "#885500"
+          },
+          spacing: {
+            "gutter-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          fontFamily: {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "caption": ["10px", { lineHeight: "12px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "display-hero": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "800" }],
+            "body-md": ["14px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.025em", fontWeight: "700" }],
+            "body-sm": ["12px", { lineHeight: "18px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-body-md text-on-surface antialiased">
+
+  <!-- SOL SABİT MENÜ (SIDEBAR) -->
+  <aside class="fixed left-0 top-0 h-full w-64 lg:w-72 bg-surface-container-low z-50 hidden md:flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col">
+      <div class="h-16 px-space-lg flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md text-primary font-bold leading-tight">UZEM</span>
+          <span class="text-caption text-on-surface-variant font-medium tracking-wide uppercase">Uzaktan Eğitim Merkezi</span>
+        </div>
+      </div>
+
+      <div class="px-space-md py-space-sm">
+        <div class="px-space-sm mb-space-xs text-label-sm text-on-surface-variant uppercase tracking-wider">Öğrenci Portalı</div>
+        <nav class="flex flex-col gap-1">
+          <button id="side-btn-courses" onclick="switchMainTab('courses')" class="w-full text-left flex items-center gap-3 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-semibold shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[20px]">local_library</span>
+            <span class="text-label-md">Kayıtlı Derslerim</span>
+          </button>
+          <button id="side-btn-catalog" onclick="switchMainTab('catalog')" class="w-full text-left flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-label-md">Tüm Dersler (Katalog)</span>
+          </button>
+          <button id="side-btn-history" onclick="switchMainTab('history')" class="w-full text-left flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+            <span class="text-label-md">Sınav Sonuçlarım</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="p-space-md flex flex-col gap-space-sm">
+      <div class="bg-surface-container rounded-xl p-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+          <span class="text-label-sm text-on-surface font-medium">Akademik Dönem</span>
+        </div>
+        <span class="text-label-sm text-on-surface-variant font-semibold">2026-2027 Güz</span>
+      </div>
+      <div class="flex items-center justify-between px-space-sm pt-1 text-on-surface-variant">
+        <span class="text-caption">UZEM Öğrenci</span>
+        <button onclick="logout()" class="flex items-center gap-1 text-label-sm text-on-surface-variant hover:text-error transition-colors">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          Çıkış
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SAĞ ANA GÖVDE -->
+  <div class="md:pl-64 lg:pl-72 flex flex-col min-h-screen print-full">
+    <!-- ÜST ÇUBUK (TOPBAR) -->
+    <header class="fixed top-0 left-0 md:left-64 lg:left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 w-full px-space-lg flex items-center justify-between gap-4">
+        <div class="relative flex items-center flex-1 max-w-md">
+          <span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+          <input id="student-search-input" oninput="renderCourseLists()" class="w-full h-9 pl-9 pr-4 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm outline-none placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Ders adı veya açıklama ara..." type="text" />
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="text-label-sm text-on-secondary-container font-semibold">Çevrimiçi</span>
+          </div>
+          <div class="h-6 w-px bg-surface-container-highest hidden sm:block"></div>
+          <div class="flex items-center gap-2.5 py-1 px-2 rounded-lg">
+            <div id="header-avatar" class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-label-md">ÖG</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span id="header-user-name" class="text-label-md text-on-surface font-semibold leading-tight">Yükleniyor...</span>
+              <span class="text-caption text-on-surface-variant">Öğrenci</span>
+            </div>
+          </div>
+          <button onclick="logout()" class="md:hidden p-2 rounded-lg text-error hover:bg-error-container/40" title="Çıkış">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="w-full pt-16 bg-surface flex-1 print-full">
+      <div class="p-4 sm:p-space-lg max-w-7xl mx-auto w-full flex flex-col gap-6">
+
+        <!-- Üst Karşılama Başlığı -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 no-print">
+          <div>
+            <div class="flex items-center gap-1.5 text-primary text-label-md uppercase tracking-wider mb-1">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span>Aktif Öğrenci Profili</span>
+            </div>
+            <h1 id="hero-welcome" class="text-headline-lg text-on-surface font-extrabold tracking-tight">Hoş Geldiniz</h1>
+            <p class="text-body-md text-on-surface-variant">Ders materyallerini inceleyin, soru havuzundan rastgele pratik yapın ve çevrimiçi sınavlara katılın.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="loadAllStudentData()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-primary">sync</span>
+              Verileri Yenile
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 İlerleme Özet Kartı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+          <div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+            <div class="flex flex-col">
+              <span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Kayıtlı Derslerim</span>
+              <span id="stat-enrolled-count" class="text-headline-lg text-on-surface font-bold mt-1">0</span>
+              <span class="text-caption text-primary font-semibold mt-1">Aktif katılım</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[26px]">school</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+            <div class="flex flex-col">
+              <span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Katalogdaki Dersler</span>
+              <span id="stat-catalog-count" class="text-headline-lg text-on-surface font-bold mt-1">0</span>
+              <span class="text-caption text-on-surface-variant font-medium mt-1">Kayıt olunabilir</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[26px]">auto_stories</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+            <div class="flex flex-col">
+              <span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Tamamlanan Sınav</span>
+              <span id="stat-exams-done" class="text-headline-lg text-on-surface font-bold mt-1">0</span>
+              <span class="text-caption text-secondary font-semibold mt-1">Otomatik puanlandı</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[26px]">fact_check</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+            <div class="flex flex-col">
+              <span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Genel Başarı Ort.</span>
+              <span id="stat-avg-score" class="text-headline-lg text-on-surface font-bold mt-1">-</span>
+              <span class="text-caption text-on-surface-variant font-medium mt-1">Tüm sınavlar</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[26px]">insights</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ana Portal Sekmeleri -->
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-1 bg-surface-container-low p-1 rounded-xl self-start shadow-sm no-print">
+            <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-label-md transition-all bg-primary-container text-on-primary shadow-sm font-semibold" id="nav-btn-courses" onclick="switchMainTab('courses')">
+              <span class="material-symbols-outlined text-[18px]">book</span>
+              <span>Kayıtlı Derslerim</span>
+            </button>
+            <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-label-md transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" id="nav-btn-catalog" onclick="switchMainTab('catalog')">
+              <span class="material-symbols-outlined text-[18px]">grid_view</span>
+              <span>Tüm Dersler (Katalog)</span>
+            </button>
+            <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-label-md transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" id="nav-btn-history" onclick="switchMainTab('history')">
+              <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+              <span>Sınav Sonuçlarım</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: KAYITLI DERSLER & ETKİLEŞİMLİ DERS ODASI -->
+          <div class="flex flex-col gap-6" id="tab-content-courses">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-headline-sm text-on-surface">Devam Eden Derslerim</h2>
+                <span id="enrolled-subtitle" class="text-caption uppercase tracking-wider text-on-surface-variant">0 Aktif Ders</span>
+              </div>
+              <div id="enrolled-courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-3 p-8 text-center bg-surface-container-lowest rounded-xl text-on-surface-variant">Yükleniyor...</div>
+              </div>
+            </div>
+
+            <!-- AKTİF DERS ÇALIŞMA ALANI (DERS ODASI) -->
+            <section id="course-workspace" class="hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-5 scroll-mt-20">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-surface-container">
+                <div class="flex items-center gap-3">
+                  <div id="ws-course-avatar" class="w-11 h-11 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-title-md shrink-0">DR</div>
+                  <div>
+                    <h3 id="ws-course-title" class="text-headline-sm text-on-surface font-bold">Ders Odası</h3>
+                    <p id="ws-course-desc" class="text-body-sm text-on-surface-variant"></p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <!-- Ders İçi Alt Sekmeler -->
+                  <div class="flex items-center bg-surface-container p-1 rounded-lg">
+                    <button id="subtab-btn-materials" onclick="switchCourseSubTab('materials')" class="px-3.5 py-1.5 rounded-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all">
+                      Haftalık Materyaller
+                    </button>
+                    <button id="subtab-btn-practice" onclick="switchCourseSubTab('practice')" class="px-3.5 py-1.5 rounded-md text-label-md text-on-surface-variant hover:text-on-surface font-medium transition-all">
+                      Rastgele Soru Çöz
+                    </button>
+                    <button id="subtab-btn-exam" onclick="switchCourseSubTab('exam')" class="px-3.5 py-1.5 rounded-md text-label-md text-on-surface-variant hover:text-on-surface font-medium transition-all">
+                      Sınavlar
+                    </button>
+                  </div>
+                  <button onclick="closeCourseWorkspace()" class="p-2 rounded-lg bg-error-container/40 text-error hover:bg-error hover:text-on-error transition-colors" title="Ders Odasını Kapat">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ALT SEKME A: HAFTALIK MATERYALLER -->
+              <div id="subtab-content-materials" class="flex flex-col gap-4">
+                <div id="materials-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+              </div>
+
+              <!-- ALT SEKME B: RASTGELE SORU ÇÖZ (3-5 SORU) -->
+              <div id="subtab-content-practice" class="hidden flex flex-col gap-5">
+                <div class="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <span class="text-label-md text-on-surface font-semibold">Alıştırma Uzunluğu:</span>
+                    <div class="inline-flex items-center gap-1 bg-surface-container p-1 rounded-lg">
+                      <button id="btn-count-3" onclick="selectPracticeCount(3)" type="button" class="px-3 py-1 rounded-md text-label-sm text-on-surface hover:bg-surface-container-high transition-all">3 Soru</button>
+                      <button id="btn-count-4" onclick="selectPracticeCount(4)" type="button" class="px-3 py-1 rounded-md text-label-sm text-on-surface hover:bg-surface-container-high transition-all">4 Soru</button>
+                      <button id="btn-count-5" onclick="selectPracticeCount(5)" type="button" class="px-3 py-1 rounded-md text-label-sm bg-primary text-on-primary font-bold shadow-sm transition-all">5 Soru</button>
+                    </div>
+                  </div>
+                  <button onclick="startPractice()" type="button" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-bold hover:bg-primary transition-all shadow-sm flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">cached</span>
+                    <span>Rastgele Soruları Getir</span>
+                  </button>
+                </div>
+
+                <div id="practice-area" class="flex flex-col gap-4">
+                  <div class="p-8 rounded-xl bg-surface-container-low text-center text-on-surface-variant">
+                    Soru sayısını seçip <strong>"Rastgele Soruları Getir"</strong> butonuna tıklayarak soru havuzundan anında alıştırma başlatabilirsiniz.
+                  </div>
+                </div>
+              </div>
+
+              <!-- ALT SEKME C: SINAVLAR & CANLI SINAV ARAYÜZÜ -->
+              <div id="subtab-content-exam" class="hidden flex flex-col gap-5">
+                <div id="course-exams-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="active-exam-area" class="hidden"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 2: TÜM DERSLER (KATALOG) -->
+          <div class="hidden flex flex-col gap-4" id="tab-content-catalog">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-headline-sm text-on-surface">Akademik Ders Kataloğu</h2>
+                <p class="text-body-sm text-on-surface-variant">Sistemde yayında olan derslere tek tıkla kaydolabilirsiniz.</p>
+              </div>
+              <span id="catalog-subtitle" class="text-label-sm text-primary font-semibold">0 Ders</span>
+            </div>
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- TAB 3: SINAV SONUÇLARIM -->
+          <div class="hidden flex flex-col gap-4" id="tab-content-history">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h2 class="text-headline-sm text-on-surface">Sınav Geçmişim ve Karnem</h2>
+                <p class="text-body-sm text-on-surface-variant">Tamamladığınız tüm çevrimiçi sınavların otomatik puanlanmış sonuçları.</p>
+              </div>
+              <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-label-md text-on-surface font-semibold transition-colors">
+                <span class="material-symbols-outlined text-[18px]">print</span>
+                <span>Karneyi Yazdır</span>
+              </button>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low text-label-sm uppercase tracking-wider text-on-surface-variant">
+                      <th class="px-5 py-3">Sınav</th>
+                      <th class="px-5 py-3">Puan</th>
+                      <th class="px-5 py-3">Doğru / Yanlış</th>
+                      <th class="px-5 py-3">Tamamlanma Tarihi</th>
+                      <th class="px-5 py-3 text-right">Başarı Derecesi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody" class="divide-y divide-surface-container text-body-md"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- YÜZEN BİLDİRİM (TOAST) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl no-print">
+    <span id="toast-icon" class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span>
+    <span id="toast-msg" class="text-body-sm font-medium"></span>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    const currentUser = requireAuth(["student"]);
+
+    let enrolledCache = [];
+    let allCoursesCache = [];
+    let myResultsCache = [];
+    let activeCourseId = null;
+
+    let selectedPracticeCount = 5;
+    let currentPracticeQuestions = [];
+    let practiceSelectedMap = {};
+
+    let currentExamData = null;
+    let examTimerInterval = null;
+
+    function getInitials(name) {
+      return (name || "?")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0]?.toUpperCase() || "")
+        .join("");
+    }
+
+    function showToast(message, isError = false) {
+      const box = document.getElementById("toast-box");
+      const icon = document.getElementById("toast-icon");
+      const msg = document.getElementById("toast-msg");
+      msg.textContent = message;
+      icon.textContent = isError ? "error" : "check_circle";
+      icon.className = isError
+        ? "material-symbols-outlined text-[20px] text-error-container"
+        : "material-symbols-outlined text-[20px] text-secondary-fixed";
+      box.className = isError
+        ? "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-error text-on-error shadow-xl no-print"
+        : "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl no-print";
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove("translate-y-0", "opacity-100");
+        box.classList.add("translate-y-16", "opacity-0");
+      }, 3200);
+    }
+
+    if (currentUser) {
+      document.getElementById("header-avatar").textContent = getInitials(currentUser.full_name);
+      document.getElementById("header-user-name").textContent = currentUser.full_name;
+      document.getElementById("hero-welcome").textContent = `Hoş Geldiniz, ${currentUser.full_name}`;
+      loadAllStudentData();
+    }
+
+    // --- ANA VERİ YÜKLEME ---
+    async function loadAllStudentData() {
+      try {
+        const [enrolled, allCourses, results] = await Promise.all([
+          apiFetch("/api/courses/enrolled/me"),
+          apiFetch("/api/courses"),
+          apiFetch("/api/students/me/results"),
+        ]);
+
+        enrolledCache = enrolled;
+        allCoursesCache = allCourses;
+        myResultsCache = results;
+
+        // İstatistikleri güncelle
+        document.getElementById("stat-enrolled-count").textContent = enrolled.length;
+        document.getElementById("stat-catalog-count").textContent = allCourses.length;
+        document.getElementById("stat-exams-done").textContent = results.length;
+
+        if (results.length > 0) {
+          const avg = Math.round(
+            results.reduce((acc, r) => acc + (r.max_score ? (r.score / r.max_score) * 100 : 0), 0) / results.length
+          );
+          document.getElementById("stat-avg-score").textContent = `%${avg}`;
+        } else {
+          document.getElementById("stat-avg-score").textContent = "-";
+        }
+
+        renderCourseLists();
+        renderHistoryTable();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- ANA SEKME GEÇİŞİ ---
+    function switchMainTab(tabId) {
+      const tabs = ["courses", "catalog", "history"];
+      const activeTop = "flex items-center gap-1.5 px-4 py-2 rounded-lg text-label-md transition-all bg-primary-container text-on-primary shadow-sm font-semibold";
+      const passiveTop = "flex items-center gap-1.5 px-4 py-2 rounded-lg text-label-md transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high";
+
+      const activeSide = "w-full text-left flex items-center gap-3 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-semibold shadow-sm transition-colors";
+      const passiveSide = "w-full text-left flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors";
+
+      tabs.forEach(t => {
+        document.getElementById(`tab-content-${t}`).classList.toggle("hidden", t !== tabId);
+        document.getElementById(`nav-btn-${t}`).className = t === tabId ? activeTop : passiveTop;
+        const sideBtn = document.getElementById(`side-btn-${t}`);
+        if (sideBtn) sideBtn.className = t === tabId ? activeSide : passiveSide;
+      });
+    }
+
+    // --- KAYITLI DERSLER VE KATALOG LİSTELEME ---
+    function renderCourseLists() {
+      const q = (document.getElementById("student-search-input").value || "").toLowerCase().trim();
+      const enrolledIds = new Set(enrolledCache.map(c => c.id));
+
+      const filteredEnrolled = enrolledCache.filter(c =>
+        !q || `${c.title} ${c.description || ""}`.toLowerCase().includes(q)
+      );
+      document.getElementById("enrolled-subtitle").textContent = `${filteredEnrolled.length} Aktif Ders`;
+
+      const enrolledEl = document.getElementById("enrolled-courses-grid");
+      const accentColors = ["bg-primary", "bg-secondary", "bg-tertiary-fixed-dim"];
+
+      if (!filteredEnrolled.length) {
+        enrolledEl.innerHTML = `
+          <div class="md:col-span-3 p-8 text-center bg-surface-container-lowest rounded-xl text-on-surface-variant flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[36px] text-outline">menu_book</span>
+            <p>${enrolledCache.length ? "Aramanızla eşleşen kayıtlı ders bulunamadı." : "Henüz kayıtlı dersiniz yok. Katalogdan ders seçip hemen başlayabilirsiniz."}</p>
+            ${!enrolledCache.length ? `<button onclick="switchMainTab('catalog')" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors">Ders Kataloğuna Git</button>` : ""}
+          </div>`;
+      } else {
+        enrolledEl.innerHTML = filteredEnrolled.map((c, idx) => {
+          const isSelected = c.id === activeCourseId;
+          const accent = accentColors[idx % accentColors.length];
+          return `
+            <div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden ${isSelected ? "ring-2 ring-primary" : ""}">
+              <div class="absolute top-0 left-0 w-full h-1 ${accent}"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">DERS #${c.id}</span>
+                  <span class="text-caption text-secondary font-bold">Kayıtlı</span>
+                </div>
+                <h3 class="text-title-md text-on-surface font-bold">${esc(c.title)}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-1 line-clamp-2">${esc(c.description || "Ders açıklaması bulunmuyor.")}</p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-container flex items-center justify-between">
+                <span class="text-caption text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px]">folder_open</span> Materyal & Sınav
+                </span>
+                <button onclick="openCourse(${c.id})" class="px-4 py-1.5 rounded-lg ${isSelected ? "bg-primary text-on-primary" : "bg-primary-container text-on-primary hover:bg-primary"} text-label-md font-semibold transition-colors flex items-center gap-1">
+                  <span>Derse Gir</span>
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Katalog
+      const filteredCatalog = allCoursesCache.filter(c =>
+        !q || `${c.title} ${c.description || ""}`.toLowerCase().includes(q)
+      );
+      document.getElementById("catalog-subtitle").textContent = `Toplam ${filteredCatalog.length} Ders Mevcut`;
+      const catalogEl = document.getElementById("catalog-grid");
+
+      if (!filteredCatalog.length) {
+        catalogEl.innerHTML = `<div class="md:col-span-3 p-8 text-center bg-surface-container-lowest rounded-xl text-on-surface-variant">Şu anda yayında ders bulunmuyor.</div>`;
+      } else {
+        catalogEl.innerHTML = filteredCatalog.map(c => {
+          const isEnrolled = enrolledIds.has(c.id);
+          return `
+            <div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface-container text-label-sm text-primary font-bold">DERS #${c.id}</span>
+                  <span class="text-caption ${isEnrolled ? "text-secondary" : "text-primary"} font-semibold">${isEnrolled ? "Kayıtlısınız" : "Kayıt Açık"}</span>
+                </div>
+                <h3 class="text-title-md text-on-surface font-bold">${esc(c.title)}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-1">${esc(c.description || "Ders açıklaması eklenmemiş.")}</p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-container flex items-center justify-end">
+                ${isEnrolled
+                  ? `<button onclick="openCourseFromCatalog(${c.id})" class="px-4 py-1.5 rounded-lg bg-secondary-container/50 text-on-secondary-container text-label-md font-semibold hover:bg-secondary-container transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Derse Git</button>`
+                  : `<button onclick="enrollCourse(${c.id})" class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">add_circle</span> Derse Kaydol</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    async function enrollCourse(courseId) {
+      try {
+        const res = await apiFetch(`/api/courses/${courseId}/enroll`, { method: "POST" });
+        showToast(res.message || "Derse başarıyla kaydoldunuz.");
+        await loadAllStudentData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function openCourseFromCatalog(courseId) {
+      switchMainTab("courses");
+      openCourse(courseId);
+    }
+
+    // --- DERS ODASI (WORKSPACE) ---
+    function openCourse(courseId) {
+      const course = enrolledCache.find(c => c.id === courseId);
+      if (!course) return;
+
+      stopExamTimer();
+      activeCourseId = courseId;
+
+      document.getElementById("ws-course-avatar").textContent = getInitials(course.title);
+      document.getElementById("ws-course-title").textContent = `${course.title} • Ders Odası`;
+      document.getElementById("ws-course-desc").textContent = course.description || "Haftalık ders materyalleri, soru pratiği ve çevrimiçi sınavlar";
+      document.getElementById("course-workspace").classList.remove("hidden");
+
+      document.getElementById("active-exam-area").classList.add("hidden");
+      document.getElementById("active-exam-area").innerHTML = "";
+      document.getElementById("practice-area").innerHTML = `
+        <div class="p-8 rounded-xl bg-surface-container-low text-center text-on-surface-variant">
+          Soru sayısını seçip <strong>"Rastgele Soruları Getir"</strong> butonuna tıklayarak soru havuzundan anında alıştırma başlatabilirsiniz.
+        </div>`;
+
+      renderCourseLists();
+      switchCourseSubTab("materials");
+      loadCourseMaterials();
+      loadCourseExams();
+      document.getElementById("course-workspace").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeCourseWorkspace() {
+      stopExamTimer();
+      activeCourseId = null;
+      document.getElementById("course-workspace").classList.add("hidden");
+      renderCourseLists();
+    }
+
+    function switchCourseSubTab(subId) {
+      ["materials", "practice", "exam"].forEach(s => {
+        document.getElementById(`subtab-content-${s}`).classList.toggle("hidden", s !== subId);
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        btn.className = s === subId
+          ? "px-3.5 py-1.5 rounded-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all"
+          : "px-3.5 py-1.5 rounded-md text-label-md text-on-surface-variant hover:text-on-surface font-medium transition-all";
+      });
+    }
+
+    // --- A) HAFTALIK MATERYALLER ---
+    async function loadCourseMaterials() {
+      const grid = document.getElementById("materials-grid");
+      grid.innerHTML = `<div class="md:col-span-2 p-6 text-center text-on-surface-variant">Materyaller yükleniyor...</div>`;
+      try {
+        const list = await apiFetch(`/api/courses/${activeCourseId}/materials`);
+        if (!list.length) {
+          grid.innerHTML = `<div class="md:col-span-2 p-8 rounded-xl bg-surface-container-low text-center text-on-surface-variant">Bu ders için henüz haftalık materyal paylaşılmamış.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(m => `
+          <div class="bg-surface-container-low p-5 rounded-xl flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-label-sm font-bold uppercase tracking-wider">${m.week_number}. Hafta</span>
+                <span class="text-caption text-on-surface-variant">${new Date(m.created_at).toLocaleDateString("tr-TR")}</span>
+              </div>
+              <h4 class="text-title-md text-on-surface font-bold mt-1">${esc(m.title)}</h4>
+              ${m.content_text ? `<p class="text-body-md text-on-surface-variant whitespace-pre-wrap">${esc(m.content_text)}</p>` : ""}
+            </div>
+            ${m.file_path ? `
+              <div class="pt-3 border-t border-surface-container-high flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 text-caption text-on-surface-variant font-medium">
+                  <span class="material-symbols-outlined text-[18px] text-error">description</span>
+                  Ekli Ders Materyali
+                </span>
+                <a href="${API_BASE}${esc(m.file_path)}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-primary text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]">download</span>
+                  <span>Dosyayı Aç / İndir</span>
+                </a>
+              </div>` : ""}
+          </div>
+        `).join("");
+      } catch (err) {
+        grid.innerHTML = `<div class="md:col-span-2 p-4 rounded-xl bg-error-container text-on-error-container text-body-sm font-semibold">${esc(err.message)}</div>`;
+      }
+    }
+
+    // --- B) RASTGELE SORU ÇÖZÜMÜ (3-5 SORU) ---
+    function selectPracticeCount(count) {
+      selectedPracticeCount = count;
+      [3, 4, 5].forEach(c => {
+        const el = document.getElementById(`btn-count-${c}`);
+        el.className = c === count
+          ? "px-3 py-1 rounded-md text-label-sm bg-primary text-on-primary font-bold shadow-sm transition-all"
+          : "px-3 py-1 rounded-md text-label-sm text-on-surface hover:bg-surface-container-high transition-all";
+      });
+    }
+
+    async function startPractice() {
+      const area = document.getElementById("practice-area");
+      area.innerHTML = `<div class="p-6 text-center text-on-surface-variant">Soru havuzundan rastgele sorular getiriliyor...</div>`;
+      practiceSelectedMap = {};
+
+      try {
+        currentPracticeQuestions = await apiFetch(`/api/courses/${activeCourseId}/practice?count=${selectedPracticeCount}`);
+        area.innerHTML = `
+          <div class="flex flex-col gap-4">
+            ${currentPracticeQuestions.map((q, idx) => `
+              <div id="pq-card-${q.id}" class="bg-surface-container-low p-5 rounded-xl flex flex-col gap-3 border-l-4 border-transparent transition-all">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-primary-fixed text-primary text-label-sm flex items-center justify-center font-bold">${idx + 1}</span>
+                  <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Alıştırma Sorusu ${idx + 1} / ${currentPracticeQuestions.length}</span>
+                </div>
+                <div class="text-title-md text-on-surface font-semibold">${esc(q.question_text)}</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+                  ${["A", "B", "C", "D"].map(letter => `
+                    <button type="button" id="pq-opt-${q.id}-${letter}" onclick="selectPracticeOption(${q.id}, '${letter}')" class="pq-opt-${q.id} flex items-center gap-3 p-3.5 rounded-xl text-left bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all">
+                      <span class="pq-letter w-8 h-8 rounded-lg bg-surface-container text-on-surface flex items-center justify-center text-label-md font-bold shrink-0">${letter}</span>
+                      <span class="text-body-md font-medium">${esc(q["opt_" + letter.toLowerCase()])}</span>
+                    </button>
+                  `).join("")}
+                </div>
+                <div id="pq-feedback-${q.id}" class="hidden text-label-md font-semibold mt-1 flex items-center gap-1.5"></div>
+              </div>
+            `).join("")}
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <div id="practice-summary-box" class="w-full sm:w-auto"></div>
+              <button id="btn-check-practice" type="button" onclick="checkPracticeAnswers()" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-md font-bold hover:bg-primary transition-all shadow-sm flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">fact_check</span>
+                <span>Cevapları Kontrol Et</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        area.innerHTML = `<div class="p-5 rounded-xl bg-error-container text-on-error-container text-body-sm font-semibold">${esc(err.message)}</div>`;
+      }
+    }
+
+    function selectPracticeOption(qId, letter) {
+      practiceSelectedMap[qId] = letter;
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`pq-opt-${qId}-${l}`);
+        const badge = btn.querySelector(".pq-letter");
+        if (l === letter) {
+          btn.className = `pq-opt-${qId} flex items-center gap-3 p-3.5 rounded-xl text-left bg-primary-fixed text-on-primary-fixed font-semibold shadow-sm ring-2 ring-primary transition-all`;
+          badge.className = "pq-letter w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center text-label-md font-bold shrink-0";
+        } else {
+          btn.className = `pq-opt-${qId} flex items-center gap-3 p-3.5 rounded-xl text-left bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all`;
+          badge.className = "pq-letter w-8 h-8 rounded-lg bg-surface-container text-on-surface flex items-center justify-center text-label-md font-bold shrink-0";
+        }
+      });
+    }
+
+    async function checkPracticeAnswers() {
+      const unanswered = currentPracticeQuestions.filter(q => !practiceSelectedMap[q.id]);
+      if (unanswered.length > 0) {
+        showToast("Lütfen kontrol etmeden önce tüm soruları işaretleyin.", true);
+        return;
+      }
+
+      const answers = currentPracticeQuestions.map(q => ({
+        question_id: q.id,
+        selected: practiceSelectedMap[q.id],
+      }));
+
+      try {
+        const res = await apiFetch(`/api/courses/${activeCourseId}/practice/check`, {
+          method: "POST",
+          body: JSON.stringify({ answers }),
+        });
+
+        res.details.forEach(d => {
+          const card = document.getElementById(`pq-card-${d.question_id}`);
+          const fb = document.getElementById(`pq-feedback-${d.question_id}`);
+          fb.classList.remove("hidden");
+
+          if (d.is_correct) {
+            card.classList.remove("border-transparent", "border-error");
+            card.classList.add("border-secondary", "bg-secondary-container/20");
+            fb.className = "text-label-md font-bold mt-1 flex items-center gap-1.5 text-on-secondary-container";
+            fb.innerHTML = `<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Doğru cevap! (${esc(d.correct_opt)})`;
+          } else {
+            card.classList.remove("border-transparent", "border-secondary");
+            card.classList.add("border-error", "bg-error-container/25");
+            fb.className = "text-label-md font-bold mt-1 flex items-center gap-1.5 text-error";
+            fb.innerHTML = `<span class="material-symbols-outlined text-error text-[20px]">cancel</span> Yanlış seçim (Sizin cevabınız: ${esc(d.selected)} — Doğru cevap: ${esc(d.correct_opt)})`;
+          }
+        });
+
+        document.getElementById("practice-summary-box").innerHTML = `
+          <div class="inline-flex items-center gap-2 bg-secondary-container/40 text-on-secondary-container px-4 py-2.5 rounded-xl text-label-md font-bold">
+            <span class="material-symbols-outlined text-secondary text-[20px]">analytics</span>
+            <span>Alıştırma Sonucu: ${res.correct_count} Doğru • ${res.wrong_count} Yanlış (Toplam ${res.total} Soru)</span>
+          </div>
+        `;
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- C) SINAVLAR & CANLI GERİ SAYIMLI SINAV ---
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    async function loadCourseExams() {
+      const el = document.getElementById("course-exams-list");
+      el.innerHTML = `<div class="md:col-span-2 p-6 text-center text-on-surface-variant">Sınavlar yükleniyor...</div>`;
+
+      try {
+        const exams = await apiFetch(`/api/courses/${activeCourseId}/exams`);
+        if (!exams.length) {
+          el.innerHTML = `<div class="md:col-span-2 p-8 rounded-xl bg-surface-container-low text-center text-on-surface-variant">Bu ders için şu anda aktif sınav bulunmuyor.</div>`;
+          return;
+        }
+
+        const resultByExamId = {};
+        myResultsCache.forEach(r => { resultByExamId[r.exam_id] = r; });
+
+        el.innerHTML = exams.map(ex => {
+          const done = resultByExamId[ex.id];
+          return `
+            <div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  ${done
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container text-label-sm font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">check_circle</span> Tamamlandı</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error text-label-sm font-bold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Aktif Sınav</span>`
+                  }
+                  <span class="text-caption text-on-surface-variant font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px]">timer</span> ${ex.duration_minutes} Dakika
+                  </span>
+                </div>
+                <h4 class="text-title-md font-bold text-on-surface mt-2">${esc(ex.title)}</h4>
+              </div>
+
+              <div class="pt-3 border-t border-surface-container-high flex items-center justify-between">
+                ${done
+                  ? `<span class="text-label-md font-bold text-primary">Puanınız: ${done.score} / ${done.max_score}</span>
+                     <span class="text-caption text-on-surface-variant">${done.correct_count} D / ${done.wrong_count} Y</span>`
+                  : `<span class="text-caption text-on-surface-variant">Tek giriş hakkı</span>
+                     <button onclick="startExam(${ex.id})" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors flex items-center gap-1 shadow-sm">
+                       <span class="material-symbols-outlined text-[16px]">play_arrow</span> Sınava Başla
+                     </button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        el.innerHTML = `<div class="md:col-span-2 p-4 rounded-xl bg-error-container text-on-error-container text-body-sm font-semibold">${esc(err.message)}</div>`;
+      }
+    }
+
+    async function startExam(examId) {
+      stopExamTimer();
+      const area = document.getElementById("active-exam-area");
+      try {
+        currentExamData = await apiFetch(`/api/exams/${examId}`);
+        area.classList.remove("hidden");
+
+        area.innerHTML = `
+          <div class="bg-surface-container-low p-6 rounded-xl flex flex-col gap-5 border border-primary/20">
+            <!-- Başlık & Geri Sayım -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-surface-container-high">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-error text-on-error text-label-sm font-bold uppercase tracking-wider animate-pulse">CANLI SINAV</span>
+                  <span class="text-caption text-on-surface-variant font-semibold">${currentExamData.questions.length} Soru • ${currentExamData.duration_minutes} Dakika</span>
+                </div>
+                <h4 class="text-headline-sm text-on-surface font-bold mt-1">${esc(currentExamData.title)}</h4>
+              </div>
+
+              <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-sm self-start md:self-auto">
+                <span class="material-symbols-outlined text-error text-[24px]">alarm</span>
+                <div class="flex flex-col">
+                  <span class="text-caption uppercase tracking-wider text-on-surface-variant font-semibold">Kalan Süre</span>
+                  <span id="exam-timer-display" class="text-headline-sm text-error font-extrabold font-mono leading-tight">--:--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- İlerleme Çubuğu -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-on-surface text-label-sm font-semibold">
+                <span id="exam-progress-text">0 / ${currentExamData.questions.length} Soru İşaretlendi</span>
+                <span id="exam-progress-pct">%0</span>
+              </div>
+              <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+                <div id="exam-progress-bar" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Sorular -->
+            <form id="exam-take-form" class="flex flex-col gap-4">
+              ${currentExamData.questions.map((q, idx) => `
+                <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-body-lg text-on-surface font-semibold">${idx + 1}. ${esc(q.question_text)}</p>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-label-sm font-bold shrink-0">${q.points} Puan</span>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    ${["A", "B", "C", "D"].map(letter => `
+                      <label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors has-[:checked]:bg-primary-fixed has-[:checked]:text-on-primary-fixed has-[:checked]:font-semibold has-[:checked]:ring-1 has-[:checked]:ring-primary">
+                        <input type="radio" name="exq_${q.id}" value="${letter}" required onchange="updateExamProgress()" class="w-4 h-4 accent-primary" />
+                        <span class="text-body-md"><strong>${letter})</strong> ${esc(q["opt_" + letter.toLowerCase()])}</span>
+                      </label>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                <span class="text-caption text-on-surface-variant">Sınavı gönderdikten sonra cevaplarınız otomatik olarak değerlendirilir ve tekrar giriş yapılamaz.</span>
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-error text-on-error text-label-md font-bold hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+                  <span>Sınavı Bitir ve Gönder</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+
+        document.getElementById("exam-take-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!confirm("Sınavı teslim etmek istediğinize emin misiniz? Tekrar giriş yapılamaz.")) return;
+          submitExam(false);
+        });
+
+        startExamCountdown(currentExamData.duration_minutes * 60);
+        area.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function updateExamProgress() {
+      if (!currentExamData) return;
+      const total = currentExamData.questions.length;
+      const answered = currentExamData.questions.filter(q =>
+        document.querySelector(`input[name="exq_${q.id}"]:checked`)
+      ).length;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("exam-progress-text").textContent = `${answered} / ${total} Soru İşaretlendi`;
+      document.getElementById("exam-progress-pct").textContent = `%${pct}`;
+      document.getElementById("exam-progress-bar").style.width = `${pct}%`;
+    }
+
+    function startExamCountdown(totalSeconds) {
+      let remaining = totalSeconds;
+      const renderClock = () => {
+        const el = document.getElementById("exam-timer-display");
+        if (!el) return stopExamTimer();
+        const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const secs = String(remaining % 60).padStart(2, "0");
+        el.textContent = `${mins}:${secs}`;
+      };
+      renderClock();
+      examTimerInterval = setInterval(() => {
+        remaining--;
+        renderClock();
+        if (remaining <= 0) {
+          stopExamTimer();
+          showToast("Süre doldu! Mevcut cevaplarınız otomatik gönderiliyor.");
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    async function submitExam(isAuto) {
+      if (!currentExamData) return;
+      stopExamTimer();
+
+      const answers = [];
+      currentExamData.questions.forEach(q => {
+        const checked = document.querySelector(`input[name="exq_${q.id}"]:checked`);
+        if (checked) {
+          answers.push({ question_id: q.id, selected: checked.value });
+        }
+      });
+
+      try {
+        const result = await apiFetch(`/api/exams/${currentExamData.id}/submit`, {
+          method: "POST",
+          body: JSON.stringify({ answers }),
+        });
+
+        const pct = result.max_score ? Math.round((result.score / result.max_score) * 100) : 0;
+        document.getElementById("active-exam-area").innerHTML = `
+          <div class="p-6 rounded-xl bg-secondary-container/35 border border-secondary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[28px]">workspace_premium</span>
+              </div>
+              <div>
+                <h3 class="text-headline-sm font-bold text-on-secondary-container">Sınav Değerlendirildi!</h3>
+                <p class="text-body-md text-on-surface mt-1">
+                  <strong>Puanınız:</strong> ${result.score} / ${result.max_score} (%${pct}) &nbsp;•&nbsp;
+                  <span class="text-secondary font-bold">${result.correct_count} Doğru</span> /
+                  <span class="text-error font-bold">${result.wrong_count} Yanlış</span>
+                </p>
+              </div>
+            </div>
+            <button onclick="switchMainTab('history')" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors">
+              Sonuçlarımı Gör
+            </button>
+          </div>
+        `;
+
+        showToast(isAuto ? "Süre bitti ve sınavınız değerlendirildi." : "Sınavınız başarıyla değerlendirildi.");
+        await loadAllStudentData();
+        loadCourseExams();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- SINAV GEÇMİŞİ TABLOSU ---
+    function renderHistoryTable() {
+      const tbody = document.getElementById("history-tbody");
+      if (!myResultsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-on-surface-variant">Henüz tamamladığınız bir sınav bulunmuyor.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = myResultsCache.map(r => {
+        const pct = r.max_score ? Math.round((r.score / r.max_score) * 100) : 0;
+        let badgeHtml = "";
+        if (pct >= 85) {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-bold bg-secondary-container/50 text-on-secondary-container"><span class="material-symbols-outlined text-[14px]">military_tech</span> Mükemmel (%${pct})</span>`;
+        } else if (pct >= 70) {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-bold bg-primary-fixed text-on-primary-fixed"><span class="material-symbols-outlined text-[14px]">star</span> İyi (%${pct})</span>`;
+        } else if (pct >= 50) {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-bold bg-tertiary-fixed text-on-tertiary-fixed"><span class="material-symbols-outlined text-[14px]">check</span> Orta (%${pct})</span>`;
+        } else {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-bold bg-error-container/60 text-error"><span class="material-symbols-outlined text-[14px]">trending_down</span> Geliştirilmeli (%${pct})</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="px-5 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-primary-fixed text-primary flex items-center justify-center font-bold">
+                  <span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+                </div>
+                <div>
+                  <span class="text-title-md text-on-surface font-semibold block">Sınav #${r.exam_id}</span>
+                  <span class="text-caption text-on-surface-variant">Teslim ID: #${r.id}</span>
+                </div>
+              </div>
+            </td>
+            <td class="px-5 py-4">
+              <span class="text-headline-sm text-on-surface font-bold">${r.score}</span>
+              <span class="text-caption text-on-surface-variant"> / ${r.max_score}</span>
+            </td>
+            <td class="px-5 py-4">
+              <div class="flex items-center gap-2 text-label-md">
+                <span class="text-secondary font-bold">${r.correct_count} D</span>
+                <span class="text-outline">•</span>
+                <span class="text-error font-bold">${r.wrong_count} Y</span>
+              </div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-on-surface-variant">${new Date(r.submitted_at).toLocaleString("tr-TR")}</td>
+            <td class="px-5 py-4 text-right">${badgeHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>

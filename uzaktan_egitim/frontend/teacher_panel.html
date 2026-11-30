@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Öğretmen Paneli - Uzaktan Eğitim Merkezi</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c7c4d8; border-radius: 999px; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-surface": "#283044",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container": "#eaedff",
+            "inverse-on-surface": "#eef0ff",
+            "primary-fixed": "#e2dfff",
+            "primary-container": "#4f46e5",
+            "surface-container-high": "#e2e7ff",
+            "error": "#ba1a1a",
+            "secondary": "#059669",
+            "on-secondary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#002113",
+            "on-secondary-container": "#00714d",
+            "primary": "#3525cd",
+            "on-surface-variant": "#464555",
+            "on-surface": "#131b2e",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary-fixed": "#0f0069",
+            "on-background": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "background": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed": "#6ffbbe",
+            "inverse-primary": "#c3c0ff",
+            "on-tertiary-container": "#ffd4a4",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface": "#faf8ff",
+            "on-error": "#ffffff",
+            "secondary-container": "#6cf8bb",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary": "#684000",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "surface-container-highest": "#dae2fd",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "outline-variant": "#c7c4d8",
+            "error-container": "#ffdad6",
+            "surface-variant": "#dae2fd",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#4d44e3",
+            "tertiary-container": "#885500"
+          },
+          spacing: {
+            "gutter-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          fontFamily: {
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "caption": ["10px", { lineHeight: "12px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "display-hero": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "800" }],
+            "body-md": ["14px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.025em", fontWeight: "700" }],
+            "body-sm": ["12px", { lineHeight: "18px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-body-md text-on-surface antialiased">
+
+  <!-- SOL SABİT MENÜ (SIDEBAR) -->
+  <aside class="fixed left-0 top-0 h-full w-64 lg:w-72 bg-surface-container-low z-50 hidden md:flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col">
+      <div class="h-16 px-space-lg flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md text-primary font-bold leading-tight">UZEM</span>
+          <span class="text-caption text-on-surface-variant font-medium tracking-wide uppercase">Uzaktan Eğitim Merkezi</span>
+        </div>
+      </div>
+
+      <div class="px-space-md py-space-sm">
+        <div class="px-space-sm mb-space-xs text-label-sm text-on-surface-variant uppercase tracking-wider">Yönetim & Portallar</div>
+        <nav class="flex flex-col gap-1">
+          <a href="teacher_panel.html" class="flex items-center gap-3 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-semibold shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">school</span>
+            <span class="text-label-md">Öğretmen Paneli</span>
+          </a>
+          <a id="sidebar-director-link" href="director_panel.html" class="hidden flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+            <span class="text-label-md">Müdür Paneli</span>
+          </a>
+          <a href="#new-course-section" class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+            <span class="text-label-md">Yeni Ders Oluştur</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="p-space-md flex flex-col gap-space-sm">
+      <div class="bg-surface-container rounded-xl p-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+          <span class="text-label-sm text-on-surface font-medium">Akademik Dönem</span>
+        </div>
+        <span class="text-label-sm text-on-surface-variant font-semibold">2026-2027 Güz</span>
+      </div>
+      <div class="flex items-center justify-between px-space-sm pt-1 text-on-surface-variant">
+        <span class="text-caption">UZEM REST API</span>
+        <button onclick="logout()" class="flex items-center gap-1 text-label-sm text-on-surface-variant hover:text-error transition-colors">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          Çıkış
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SAĞ ANA GÖVDE -->
+  <div class="md:pl-64 lg:pl-72 flex flex-col min-h-screen">
+    <!-- ÜST ÇUBUK (TOPBAR) -->
+    <header class="fixed top-0 left-0 md:left-64 lg:left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 w-full px-space-lg flex items-center justify-between gap-4">
+        <div class="relative flex items-center flex-1 max-w-md">
+          <span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+          <input id="global-course-search" oninput="renderCourses()" class="w-full h-9 pl-9 pr-4 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm outline-none placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Ders adı veya açıklama ara..." type="text" />
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="text-label-sm text-on-secondary-container font-semibold">Çevrimiçi</span>
+          </div>
+          <div class="h-6 w-px bg-surface-container-highest hidden sm:block"></div>
+          <div class="flex items-center gap-2.5 py-1 px-2 rounded-lg">
+            <div id="header-avatar" class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-label-md">ÖĞ</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span id="header-user-name" class="text-label-md text-on-surface font-semibold leading-tight">Yükleniyor...</span>
+              <span id="header-user-role" class="text-caption text-on-surface-variant">Öğretmen</span>
+            </div>
+          </div>
+          <button onclick="logout()" class="md:hidden p-2 rounded-lg text-error hover:bg-error-container/40" title="Çıkış">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="w-full pt-16 bg-surface flex-1">
+      <div class="p-4 sm:p-margin space-y-8 max-w-7xl mx-auto w-full">
+
+        <!-- Hero / Karşılama Başlığı -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-1.5 text-primary text-label-sm uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Akademik Yönetim Portalı • 2026-2027 Güz
+            </div>
+            <h1 id="hero-welcome" class="text-headline-lg text-on-surface font-extrabold tracking-tight">Hoş Geldiniz</h1>
+            <p class="text-body-md text-on-surface-variant">
+              Ders içerikleri, haftalık materyaller, soru havuzu ve çevrimiçi sınav oturumlarını buradan yönetebilirsiniz.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="hero-director-btn" href="director_panel.html" class="hidden flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed hover:opacity-90 transition-all shadow-sm text-label-md">
+              <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+              Müdür Paneli
+            </a>
+            <button onclick="loadCourses()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all shadow-sm text-label-md">
+              <span class="material-symbols-outlined text-[18px]">sync</span>
+              Yenile
+            </button>
+            <button onclick="document.getElementById('new-course-section').scrollIntoView({behavior: 'smooth'})" class="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all shadow-md text-label-md">
+              <span class="material-symbols-outlined text-[18px]">add_circle</span>
+              Yeni Ders Aç
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Metrik Kartı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Toplam Ders</span>
+              <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[22px]">auto_stories</span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="metric-total-courses" class="text-headline-lg font-bold text-on-surface">0</span>
+              <span class="text-caption text-on-surface-variant font-medium">Kayıtlı müfredat</span>
+            </div>
+          </div>
+
+          <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Yayındaki Dersler</span>
+              <div class="w-10 h-10 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[22px]">check_circle</span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="metric-active-courses" class="text-headline-lg font-bold text-on-surface">0</span>
+              <span class="text-caption text-secondary font-semibold">Öğrencilere açık</span>
+            </div>
+          </div>
+
+          <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Seçili Ders Havuzu</span>
+              <div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+                <span class="material-symbols-outlined text-[22px]">quiz</span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="metric-pool-count" class="text-headline-lg font-bold text-on-surface">-</span>
+              <span class="text-caption text-on-surface-variant font-medium">Alıştırma sorusu</span>
+            </div>
+          </div>
+
+          <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Seçili Ders Sınavları</span>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">fact_check</span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="metric-exam-count" class="text-headline-lg font-bold text-on-surface">-</span>
+              <span class="text-caption text-on-surface-variant font-medium">Tanımlı sınav</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Sütunlu Alan: Yeni Ders Oluştur + Derslerim Kart Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Yeni Ders Oluşturma Formu (4 col) -->
+          <div class="xl:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-4" id="new-course-section">
+            <div class="flex items-center gap-3">
+              <span class="p-2 rounded-lg bg-primary-fixed text-primary material-symbols-outlined text-[20px]">post_add</span>
+              <div>
+                <h3 class="text-title-md font-bold text-on-surface">Yeni Ders Oluştur</h3>
+                <p class="text-caption text-on-surface-variant">Müfredata yeni ders ekleyin ve yayınlayın</p>
+              </div>
+            </div>
+
+            <form class="flex flex-col gap-3 mt-1" id="create-course-form">
+              <div class="flex flex-col gap-1">
+                <label class="text-label-sm text-on-surface font-semibold" for="input-course-title">Ders Adı</label>
+                <input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/25 placeholder:text-outline" id="input-course-title" minlength="2" placeholder="Örn: Veri Tabanı Sistemleri" required type="text" />
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="text-label-sm text-on-surface font-semibold" for="input-course-desc">Ders Açıklaması</label>
+                <textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/25 placeholder:text-outline" id="input-course-desc" placeholder="Dersin kapsamı, hedefleri ve işlenecek konular..." rows="3"></textarea>
+              </div>
+
+              <div id="director-teacher-wrap" class="hidden flex flex-col gap-1">
+                <label class="text-label-sm text-on-surface font-semibold" for="input-course-teacher">Öğretmen Ata (Müdür Yetkisi)</label>
+                <select id="input-course-teacher" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/25">
+                  <option value="">Kendime (Müdür) Ata</option>
+                </select>
+              </div>
+
+              <button class="mt-2 w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors shadow-sm" type="submit">
+                <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                Dersi Oluştur ve Yayınla
+              </button>
+            </form>
+          </div>
+
+          <!-- Derslerim Listesi (8 col) -->
+          <div class="xl:col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 id="courses-list-heading" class="text-headline-sm font-bold text-on-surface">Derslerim</h2>
+                <span id="courses-count-badge" class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface text-label-sm font-semibold">0 Ders</span>
+              </div>
+
+              <div class="flex items-center gap-1 bg-surface-container-high p-1 rounded-lg">
+                <button onclick="setCourseFilter('all')" id="filter-btn-all" class="px-3 py-1 text-label-sm font-semibold rounded bg-surface-container-lowest text-primary shadow-sm">Tümü</button>
+                <button onclick="setCourseFilter('active')" id="filter-btn-active" class="px-3 py-1 text-label-sm font-semibold rounded text-on-surface-variant hover:text-on-surface">Yayındakiler</button>
+                <button onclick="setCourseFilter('passive')" id="filter-btn-passive" class="px-3 py-1 text-label-sm font-semibold rounded text-on-surface-variant hover:text-on-surface">Yayından Kalkanlar</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="course-cards-container">
+              <div class="col-span-2 p-8 text-center text-on-surface-variant bg-surface-container-lowest rounded-xl">Dersler yükleniyor...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEÇİLİ DERS YÖNETİM ÇALIŞMA ALANI (WORKSPACE) -->
+        <section class="hidden bg-surface-container-lowest rounded-xl shadow-md p-space-lg md:p-8 flex flex-col gap-6 scroll-mt-20" id="course-workspace">
+          <!-- Workspace Header -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface-container-low p-4 rounded-xl">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-md shrink-0">
+                <span class="material-symbols-outlined text-[26px]">dataset</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-caption uppercase px-2 py-0.5 rounded bg-primary-fixed text-primary font-bold">Aktif Çalışma Alanı</span>
+                  <span class="text-caption text-on-surface-variant font-semibold" id="active-course-code">#ID</span>
+                </div>
+                <h2 class="text-headline-sm font-bold text-on-surface" id="active-course-name">Yönetilen Ders</h2>
+              </div>
+            </div>
+            <button onclick="closeWorkspace()" class="px-3.5 py-1.5 rounded-lg bg-error-container/50 text-error hover:bg-error hover:text-on-error transition-colors text-label-md flex items-center gap-1 font-semibold self-end sm:self-center">
+              <span class="material-symbols-outlined text-[18px]">close</span> Kapat
+            </button>
+          </div>
+
+          <!-- Alt Sekmeler -->
+          <div class="bg-surface-container-low p-1.5 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-1 max-w-2xl">
+            <button class="py-2.5 px-4 rounded-lg text-label-md font-semibold transition-all flex items-center justify-center gap-2 bg-surface-container-lowest text-primary shadow-sm" id="tab-btn-materials" onclick="switchTab('materials')">
+              <span class="material-symbols-outlined text-[18px]">folder</span>
+              Haftalık Materyaller
+            </button>
+            <button class="py-2.5 px-4 rounded-lg text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2" id="tab-btn-question-bank" onclick="switchTab('question-bank')">
+              <span class="material-symbols-outlined text-[18px]">help_center</span>
+              Soru Havuzu (CRUD)
+            </button>
+            <button class="py-2.5 px-4 rounded-lg text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2" id="tab-btn-exams" onclick="switchTab('exams')">
+              <span class="material-symbols-outlined text-[18px]">fact_check</span>
+              Sınavlar & Sonuçlar
+            </button>
+          </div>
+
+          <!-- TAB 1: HAFTALIK MATERYALLER -->
+          <div class="flex flex-col gap-6" id="tab-content-materials">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Materyal Ekleme Formu (5 col) -->
+              <div class="lg:col-span-5 bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-on-surface text-title-md font-bold">
+                  <span class="material-symbols-outlined text-primary text-[20px]">upload_file</span>
+                  Yeni Hafta Materyali Ekle
+                </div>
+                <form class="flex flex-col gap-3" id="material-form">
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-1 flex flex-col gap-1">
+                      <label class="text-label-sm font-semibold text-on-surface" for="mat-week">Hafta No</label>
+                      <input id="mat-week" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div class="col-span-2 flex flex-col gap-1">
+                      <label class="text-label-sm font-semibold text-on-surface" for="mat-title">Başlık</label>
+                      <input id="mat-title" type="text" required placeholder="Örn: SQL Temelleri" class="w-full px-3 py-2 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-outline" />
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label class="text-label-sm font-semibold text-on-surface" for="mat-content">Ders Notu / Metin</label>
+                    <textarea id="mat-content" rows="4" placeholder="Öğrencilerin okuyacağı ders notları..." class="w-full px-3 py-2 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-outline"></textarea>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label class="text-label-sm font-semibold text-on-surface">Ek Dosya (PDF, Slayt vb. - Opsiyonel)</label>
+                    <label for="mat-file" class="border-2 border-dashed border-outline-variant hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer bg-surface/60 hover:bg-surface transition-all group">
+                      <div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+                      </div>
+                      <span id="mat-file-name" class="mt-2 text-label-md font-semibold text-on-surface">Dosya Seçmek İçin Tıklayın</span>
+                      <span class="text-caption text-on-surface-variant">.pdf, .pptx, .docx, .png, .zip</span>
+                    </label>
+                    <input id="mat-file" type="file" class="hidden" onchange="updateSelectedFileName(this)" />
+                  </div>
+
+                  <button class="mt-1 w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors flex items-center justify-center gap-2 shadow-sm" type="submit">
+                    <span class="material-symbols-outlined text-[18px]">publish</span>
+                    Haftalık İçeriği Kaydet
+                  </button>
+                </form>
+              </div>
+
+              <!-- Materyal Listesi (7 col) -->
+              <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-title-md font-bold text-on-surface">Kayıtlı Hafta Materyalleri</span>
+                  <span id="materials-count-badge" class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-label-sm font-bold">0 Materyal</span>
+                </div>
+                <div class="flex flex-col gap-3" id="materials-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SORU HAVUZU (CRUD) -->
+          <div class="hidden flex-col gap-6" id="tab-content-question-bank">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Soru Ekle / Düzenle Formu (5 col) -->
+              <div class="lg:col-span-5 bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span id="pool-form-heading" class="text-title-md font-bold text-on-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[20px]">add_task</span>
+                    Yeni Soru Tanımla
+                  </span>
+                  <span class="text-caption uppercase px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold">Çoktan Seçmeli</span>
+                </div>
+
+                <form class="flex flex-col gap-3" id="pool-form">
+                  <input type="hidden" id="edit-pool-id" value="" />
+                  <div class="flex flex-col gap-1">
+                    <label class="text-label-sm font-semibold text-on-surface" for="pool-text">Soru Metni</label>
+                    <textarea id="pool-text" rows="3" required placeholder="Soruyu buraya yazın..." class="w-full px-3 py-2 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-outline"></textarea>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-md bg-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">A</span>
+                      <input id="pool-a" type="text" required placeholder="A şıkkı..." class="flex-1 px-3 py-1.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-md bg-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">B</span>
+                      <input id="pool-b" type="text" required placeholder="B şıkkı..." class="flex-1 px-3 py-1.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-md bg-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">C</span>
+                      <input id="pool-c" type="text" required placeholder="C şıkkı..." class="flex-1 px-3 py-1.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-md bg-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">D</span>
+                      <input id="pool-d" type="text" required placeholder="D şıkkı..." class="flex-1 px-3 py-1.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <label class="text-label-sm font-semibold text-on-surface" for="pool-correct">Doğru Şık:</label>
+                    <select id="pool-correct" class="px-4 py-1.5 rounded-lg bg-surface text-secondary font-bold text-label-md outline-none focus:ring-2 focus:ring-primary/20">
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                      <option value="C">C</option>
+                      <option value="D">D</option>
+                    </select>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-2">
+                    <button id="pool-submit-btn" class="flex-1 py-2.5 px-4 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors flex items-center justify-center gap-1.5 shadow-sm" type="submit">
+                      <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                      <span>Soruyu Havuza Ekle</span>
+                    </button>
+                    <button id="pool-cancel-btn" type="button" onclick="resetPoolForm()" class="hidden py-2.5 px-3 rounded-lg bg-surface-container-high text-on-surface text-label-md font-semibold hover:bg-surface-container-highest transition-colors">
+                      İptal
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Havuzdaki Sorular Listesi (7 col) -->
+              <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-title-md font-bold text-on-surface">Soru Bankası</span>
+                    <p class="text-caption text-on-surface-variant">Öğrencilere rastgele 3–5 soru olarak sunulur</p>
+                  </div>
+                  <span id="pool-count-badge" class="px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm font-bold">0 Soru</span>
+                </div>
+                <div class="flex flex-col gap-3 max-h-[600px] overflow-y-auto pr-1" id="questions-list-container"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SINAVLAR & SONUÇLAR -->
+          <div class="hidden flex-col gap-8" id="tab-content-exams">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Yeni Sınav Oluştur (7 col) -->
+              <div class="lg:col-span-7 bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">assignment_add</span>
+                    <h3 class="text-title-md font-bold text-on-surface">Yeni Sınav Hazırla</h3>
+                  </div>
+                  <button type="button" onclick="importFromPoolToExam()" class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary text-label-sm font-bold hover:bg-primary-fixed-dim transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">library_add</span>
+                    Soru Havuzundan Aktar
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="sm:col-span-2 flex flex-col gap-1">
+                    <label class="text-label-sm font-semibold text-on-surface" for="exam-title">Sınav Adı</label>
+                    <input id="exam-title" type="text" placeholder="Örn: Vize Sınavı" class="px-3.5 py-2.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label class="text-label-sm font-semibold text-on-surface" for="exam-duration">Süre (Dakika)</label>
+                    <input id="exam-duration" type="number" min="5" value="30" class="px-3.5 py-2.5 rounded-lg bg-surface text-on-surface text-body-sm outline-none focus:ring-2 focus:ring-primary/20" />
+                  </div>
+                </div>
+
+                <!-- Dinamik Sınav Soruları -->
+                <div id="exam-question-drafts" class="flex flex-col gap-3 max-h-[460px] overflow-y-auto pr-1"></div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" onclick="addExamQuestionDraft()" class="px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface text-label-md font-semibold hover:bg-surface-container-highest transition-colors flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                    Soru Ekle
+                  </button>
+                  <button type="button" onclick="saveExam()" class="flex-1 py-2.5 px-5 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">event_available</span>
+                    Sınavı Yayınla
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mevcut Sınavlar Listesi (5 col) -->
+              <div class="lg:col-span-5 flex flex-col gap-3">
+                <span class="text-title-md font-bold text-on-surface">Dersin Sınavları</span>
+                <div id="exams-list-container" class="flex flex-col gap-3"></div>
+              </div>
+            </div>
+
+            <!-- ÖĞRENCİ SONUÇLARI TABLOSU -->
+            <div id="results-table-container" class="hidden flex flex-col gap-4 pt-4 border-t border-surface-container-high">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 id="results-exam-title" class="text-headline-sm font-bold text-on-surface">Öğrenci Sınav Sonuçları</h3>
+                  <p id="results-exam-summary" class="text-body-sm text-on-surface-variant"></p>
+                </div>
+                <input id="results-search-input" oninput="renderExamResultsTable()" type="text" placeholder="Öğrenci veya e-posta ara..." class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface text-body-sm outline-none w-full sm:w-60 placeholder:text-outline focus:ring-2 focus:ring-primary/20" />
+              </div>
+
+              <div class="overflow-x-auto rounded-xl bg-surface-container-low">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-high/60 text-on-surface-variant text-label-sm uppercase tracking-wider">
+                      <th class="py-3 px-4">Öğrenci</th>
+                      <th class="py-3 px-4">E-Posta</th>
+                      <th class="py-3 px-4">Puan</th>
+                      <th class="py-3 px-4">Doğru / Yanlış</th>
+                      <th class="py-3 px-4">Teslim Tarihi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results-tbody" class="divide-y divide-surface-container-highest text-body-sm text-on-surface"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- YÜZEN BİLDİRİM (TOAST) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl">
+    <span id="toast-icon" class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span>
+    <span id="toast-msg" class="text-body-sm font-medium"></span>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    const currentUser = requireAuth(["teacher", "director"]);
+    let coursesCache = [];
+    let courseFilter = "all";
+    let selectedCourseId = null;
+    let poolCache = [];
+    let currentExamResults = [];
+
+    function getInitials(name) {
+      return (name || "?")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0]?.toUpperCase() || "")
+        .join("");
+    }
+
+    function showToast(message, isError = false) {
+      const box = document.getElementById("toast-box");
+      const icon = document.getElementById("toast-icon");
+      const msg = document.getElementById("toast-msg");
+      msg.textContent = message;
+      icon.textContent = isError ? "error" : "check_circle";
+      icon.className = isError
+        ? "material-symbols-outlined text-[20px] text-error-container"
+        : "material-symbols-outlined text-[20px] text-secondary-fixed";
+      box.className = isError
+        ? "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-error text-on-error shadow-xl"
+        : "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl";
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove("translate-y-0", "opacity-100");
+        box.classList.add("translate-y-16", "opacity-0");
+      }, 3200);
+    }
+
+    if (currentUser) {
+      const roleText = currentUser.role === "director" ? "Müdür / Yönetici" : "Öğretmen";
+      document.getElementById("header-avatar").textContent = getInitials(currentUser.full_name);
+      document.getElementById("header-user-name").textContent = currentUser.full_name;
+      document.getElementById("header-user-role").textContent = roleText;
+      document.getElementById("hero-welcome").textContent = `Hoş Geldiniz, ${currentUser.full_name}`;
+
+      if (currentUser.role === "director") {
+        document.getElementById("sidebar-director-link").classList.remove("hidden");
+        document.getElementById("hero-director-btn").classList.remove("hidden");
+        document.getElementById("director-teacher-wrap").classList.remove("hidden");
+        document.getElementById("courses-list-heading").textContent = "Tüm Dersler (Müdür Kontrolü)";
+        loadTeachersForSelect();
+      }
+
+      addExamQuestionDraft();
+      loadCourses();
+    }
+
+    async function loadTeachersForSelect() {
+      try {
+        const users = await apiFetch("/api/director/users");
+        const select = document.getElementById("input-course-teacher");
+        users.filter(u => u.role === "teacher" && u.is_active).forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = `${t.full_name} (${t.email})`;
+          select.appendChild(opt);
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // --- DERS YÖNETİMİ ---
+    async function loadCourses() {
+      try {
+        const all = await apiFetch("/api/courses");
+        coursesCache = currentUser.role === "director"
+          ? all
+          : all.filter(c => c.teacher_id === currentUser.id);
+
+        const activeCount = coursesCache.filter(c => c.is_active).length;
+        document.getElementById("metric-total-courses").textContent = coursesCache.length;
+        document.getElementById("metric-active-courses").textContent = activeCount;
+        document.getElementById("courses-count-badge").textContent = `${coursesCache.length} Ders`;
+
+        renderCourses();
+
+        // Müdür panelinden ?course_id=... ile gelindiyse çalışma alanını otomatik aç
+        const params = new URLSearchParams(window.location.search);
+        const paramCourseId = Number(params.get("course_id"));
+        if (paramCourseId && !selectedCourseId) {
+          if (coursesCache.some(c => c.id === paramCourseId)) {
+            openWorkspace(paramCourseId);
+          }
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function setCourseFilter(mode) {
+      courseFilter = mode;
+      ["all", "active", "passive"].forEach(m => {
+        const btn = document.getElementById(`filter-btn-${m}`);
+        btn.className = m === mode
+          ? "px-3 py-1 text-label-sm font-semibold rounded bg-surface-container-lowest text-primary shadow-sm"
+          : "px-3 py-1 text-label-sm font-semibold rounded text-on-surface-variant hover:text-on-surface";
+      });
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const query = (document.getElementById("global-course-search").value || "").toLowerCase().trim();
+      const filtered = coursesCache.filter(c => {
+        if (courseFilter === "active" && !c.is_active) return false;
+        if (courseFilter === "passive" && c.is_active) return false;
+        if (query && !(`${c.title} ${c.description || ""}`).toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("course-cards-container");
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="md:col-span-2 p-8 text-center bg-surface-container-lowest rounded-xl text-on-surface-variant">
+            Bu filtreye uygun ders bulunamadı. Sol taraftan yeni bir ders oluşturabilirsiniz.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const isSelected = c.id === selectedCourseId;
+        return `
+          <div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group ${isSelected ? "ring-2 ring-primary" : ""} ${!c.is_active ? "opacity-85" : ""}">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                ${c.is_active
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm font-bold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Yayında</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-bold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Yayından Kaldırıldı</span>`
+                }
+                <span class="text-caption text-on-surface-variant font-semibold">DERS #${c.id}</span>
+              </div>
+              <div>
+                <h4 class="text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">${esc(c.title)}</h4>
+                <p class="mt-1 text-body-sm text-on-surface-variant line-clamp-2">${esc(c.description || "Ders açıklaması eklenmemiş.")}</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 bg-surface-container-low -mx-space-lg -mb-space-lg p-4 rounded-b-xl flex items-center gap-2">
+              <button onclick="openWorkspace(${c.id})" class="flex-1 py-2 px-3 rounded-lg ${isSelected ? "bg-primary text-on-primary" : "bg-primary-container text-on-primary hover:bg-primary"} text-label-md font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">tune</span>
+                İçeriği Yönet
+              </button>
+              <button onclick="toggleCourse(${c.id})" class="p-2 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" title="${c.is_active ? "Yayından Kaldır" : "Yayına Al"}">
+                <span class="material-symbols-outlined text-[18px]">${c.is_active ? "visibility_off" : "publish"}</span>
+              </button>
+              <button onclick="deleteCourse(${c.id})" class="p-2 rounded-lg bg-surface-container-high text-on-surface hover:text-error hover:bg-error-container/40 transition-colors" title="Kalıcı Sil">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("create-course-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          title: document.getElementById("input-course-title").value.trim(),
+          description: document.getElementById("input-course-desc").value.trim() || null,
+        };
+        const tId = document.getElementById("input-course-teacher").value;
+        if (currentUser.role === "director" && tId) {
+          payload.teacher_id = Number(tId);
+        }
+        const created = await apiFetch("/api/courses", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        document.getElementById("create-course-form").reset();
+        showToast(`"${created.title}" dersi oluşturuldu.`);
+        await loadCourses();
+        openWorkspace(created.id);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    async function toggleCourse(courseId) {
+      try {
+        const updated = await apiFetch(`/api/courses/${courseId}/toggle-active`, { method: "PATCH" });
+        showToast(updated.is_active ? "Ders tekrar yayına alındı." : "Ders yayından kaldırıldı.");
+        loadCourses();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function deleteCourse(courseId) {
+      const course = coursesCache.find(c => c.id === courseId);
+      if (!confirm(`"${course ? course.title : "Bu ders"}" tüm materyalleri, soru havuzu ve sınavlarıyla kalıcı olarak silinecek. Onaylıyor musunuz?`)) return;
+      try {
+        await apiFetch(`/api/courses/${courseId}`, { method: "DELETE" });
+        if (selectedCourseId === courseId) closeWorkspace();
+        showToast("Ders kalıcı olarak silindi.");
+        loadCourses();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- WORKSPACE ---
+    function openWorkspace(courseId) {
+      const course = coursesCache.find(c => c.id === courseId);
+      if (!course) return;
+      selectedCourseId = courseId;
+      document.getElementById("active-course-code").textContent = `DERS #${course.id}`;
+      document.getElementById("active-course-name").textContent = `Yönetilen Ders: ${course.title}`;
+      document.getElementById("course-workspace").classList.remove("hidden");
+      document.getElementById("results-table-container").classList.add("hidden");
+      resetPoolForm();
+      renderCourses();
+      switchTab("materials");
+      loadMaterials();
+      loadPool();
+      loadExams();
+      document.getElementById("course-workspace").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeWorkspace() {
+      selectedCourseId = null;
+      document.getElementById("course-workspace").classList.add("hidden");
+      document.getElementById("metric-pool-count").textContent = "-";
+      document.getElementById("metric-exam-count").textContent = "-";
+      renderCourses();
+    }
+
+    function switchTab(tabKey) {
+      ["materials", "question-bank", "exams"].forEach(tab => {
+        const content = document.getElementById("tab-content-" + tab);
+        const btn = document.getElementById("tab-btn-" + tab);
+        if (tab === tabKey) {
+          content.classList.remove("hidden");
+          content.classList.add("flex");
+          btn.className = "py-2.5 px-4 rounded-lg text-label-md font-semibold transition-all flex items-center justify-center gap-2 bg-surface-container-lowest text-primary shadow-sm";
+        } else {
+          content.classList.add("hidden");
+          content.classList.remove("flex");
+          btn.className = "py-2.5 px-4 rounded-lg text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2";
+        }
+      });
+    }
+
+    // --- 1) HAFTALIK MATERYALLER ---
+    function updateSelectedFileName(input) {
+      const label = document.getElementById("mat-file-name");
+      label.textContent = input.files.length ? input.files[0].name : "Dosya Seçmek İçin Tıklayın";
+    }
+
+    async function loadMaterials() {
+      try {
+        const list = await apiFetch(`/api/courses/${selectedCourseId}/materials`);
+        document.getElementById("materials-count-badge").textContent = `${list.length} Materyal`;
+        const el = document.getElementById("materials-list");
+
+        if (!list.length) {
+          el.innerHTML = `<div class="p-6 rounded-xl bg-surface-container-low text-center text-on-surface-variant">Bu ders için henüz haftalık materyal eklenmemiş.</div>`;
+          return;
+        }
+
+        el.innerHTML = list.map(m => `
+          <div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary font-bold text-title-md shrink-0">
+                ${m.week_number}
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="text-title-md font-bold text-on-surface">${m.week_number}. Hafta — ${esc(m.title)}</span>
+                ${m.content_text ? `<p class="text-body-sm text-on-surface-variant mt-1 whitespace-pre-wrap">${esc(m.content_text)}</p>` : ""}
+                ${m.file_path ? `
+                  <div class="mt-2">
+                    <a href="${API_BASE}${esc(m.file_path)}" target="_blank" class="inline-flex items-center gap-1 text-caption text-primary font-semibold hover:underline">
+                      <span class="material-symbols-outlined text-[15px]">attach_file</span>
+                      Ekli Dosyayı Aç / İndir
+                    </a>
+                  </div>` : ""}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${m.file_path ? `
+                <a href="${API_BASE}${esc(m.file_path)}" target="_blank" title="Dosyayı Aç" class="p-2 rounded-lg bg-surface-container-lowest text-primary hover:bg-primary-container hover:text-on-primary transition-colors shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">download</span>
+                </a>` : ""}
+              <button onclick="deleteMaterial(${m.id})" title="Sil" class="p-2 rounded-lg bg-surface-container-lowest text-on-surface hover:text-error transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    document.getElementById("material-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const fd = new FormData();
+        fd.append("week_number", document.getElementById("mat-week").value);
+        fd.append("title", document.getElementById("mat-title").value.trim());
+        const content = document.getElementById("mat-content").value.trim();
+        if (content) fd.append("content_text", content);
+        const fileInput = document.getElementById("mat-file");
+        if (fileInput.files.length > 0) fd.append("file", fileInput.files[0]);
+
+        await apiFetch(`/api/courses/${selectedCourseId}/materials`, { method: "POST", body: fd });
+        document.getElementById("material-form").reset();
+        document.getElementById("mat-file-name").textContent = "Dosya Seçmek İçin Tıklayın";
+        showToast("Haftalık materyal kaydedildi.");
+        loadMaterials();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    async function deleteMaterial(id) {
+      if (!confirm("Bu materyali silmek istiyor musunuz?")) return;
+      try {
+        await apiFetch(`/api/courses/materials/${id}`, { method: "DELETE" });
+        showToast("Materyal silindi.");
+        loadMaterials();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- 2) SORU HAVUZU CRUD ---
+    async function loadPool() {
+      try {
+        poolCache = await apiFetch(`/api/courses/${selectedCourseId}/pool`);
+        document.getElementById("pool-count-badge").textContent = `${poolCache.length} Soru Mevcut`;
+        document.getElementById("metric-pool-count").textContent = poolCache.length;
+
+        const el = document.getElementById("questions-list-container");
+        if (!poolCache.length) {
+          el.innerHTML = `<div class="p-6 rounded-xl bg-surface-container-low text-center text-on-surface-variant">Soru havuzunda henüz soru yok. Soldaki formdan soru ekleyebilirsiniz.</div>`;
+          return;
+        }
+
+        const optBox = (letter, text, correct) => {
+          const ok = letter === correct;
+          return `
+            <div class="p-2 rounded-lg text-body-sm flex items-center justify-between ${ok ? "bg-secondary-container/40 text-on-secondary-container font-semibold" : "bg-surface-container-lowest text-on-surface"}">
+              <span><strong>${letter})</strong> ${esc(text)}</span>
+              ${ok ? `<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>` : ""}
+            </div>`;
+        };
+
+        el.innerHTML = poolCache.map((q, idx) => `
+          <div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-sm font-bold">${idx + 1}</span>
+                <span class="text-label-sm text-on-surface-variant font-semibold">Soru #${q.id} • Doğru: ${esc(q.correct_opt)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="startEditPool(${q.id})" class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-colors" title="Düzenle">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button onclick="deletePool(${q.id})" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container-lowest transition-colors" title="Sil">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-title-md font-semibold text-on-surface">${esc(q.question_text)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${optBox("A", q.opt_a, q.correct_opt)}
+              ${optBox("B", q.opt_b, q.correct_opt)}
+              ${optBox("C", q.opt_c, q.correct_opt)}
+              ${optBox("D", q.opt_d, q.correct_opt)}
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function startEditPool(id) {
+      const q = poolCache.find(item => item.id === id);
+      if (!q) return;
+      document.getElementById("edit-pool-id").value = q.id;
+      document.getElementById("pool-text").value = q.question_text;
+      document.getElementById("pool-a").value = q.opt_a;
+      document.getElementById("pool-b").value = q.opt_b;
+      document.getElementById("pool-c").value = q.opt_c;
+      document.getElementById("pool-d").value = q.opt_d;
+      document.getElementById("pool-correct").value = q.correct_opt;
+      document.getElementById("pool-form-heading").innerHTML = `<span class="material-symbols-outlined text-primary text-[20px]">edit_note</span> Soruyu Düzenle (#${q.id})`;
+      document.getElementById("pool-submit-btn").querySelector("span:last-child").textContent = "Değişiklikleri Kaydet";
+      document.getElementById("pool-cancel-btn").classList.remove("hidden");
+    }
+
+    function resetPoolForm() {
+      document.getElementById("pool-form").reset();
+      document.getElementById("edit-pool-id").value = "";
+      document.getElementById("pool-form-heading").innerHTML = `<span class="material-symbols-outlined text-primary text-[20px]">add_task</span> Yeni Soru Tanımla`;
+      document.getElementById("pool-submit-btn").querySelector("span:last-child").textContent = "Soruyu Havuza Ekle";
+      document.getElementById("pool-cancel-btn").classList.add("hidden");
+    }
+
+    document.getElementById("pool-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        question_text: document.getElementById("pool-text").value.trim(),
+        opt_a: document.getElementById("pool-a").value.trim(),
+        opt_b: document.getElementById("pool-b").value.trim(),
+        opt_c: document.getElementById("pool-c").value.trim(),
+        opt_d: document.getElementById("pool-d").value.trim(),
+        correct_opt: document.getElementById("pool-correct").value,
+      };
+      const editId = document.getElementById("edit-pool-id").value;
+      try {
+        if (editId) {
+          await apiFetch(`/api/pool/${editId}`, { method: "PUT", body: JSON.stringify(payload) });
+          showToast("Soru güncellendi.");
+        } else {
+          await apiFetch(`/api/courses/${selectedCourseId}/pool`, { method: "POST", body: JSON.stringify(payload) });
+          showToast("Soru havuza eklendi.");
+        }
+        resetPoolForm();
+        loadPool();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    async function deletePool(id) {
+      if (!confirm("Bu soruyu havuzdan silmek istiyor musunuz?")) return;
+      try {
+        await apiFetch(`/api/pool/${id}`, { method: "DELETE" });
+        if (String(id) === document.getElementById("edit-pool-id").value) resetPoolForm();
+        showToast("Soru havuzdan silindi.");
+        loadPool();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- 3) SINAVLAR & SONUÇLAR ---
+    function addExamQuestionDraft(prefill = null) {
+      const wrap = document.getElementById("exam-question-drafts");
+      const block = document.createElement("div");
+      block.className = "p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2.5 exam-draft-item";
+      block.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-label-md font-bold text-primary">Sınav Sorusu</span>
+          <button type="button" onclick="this.closest('.exam-draft-item').remove()" class="text-caption font-semibold text-error hover:underline flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-[15px]">delete</span> Kaldır
+          </button>
+        </div>
+        <input type="text" class="eq-text w-full px-3 py-2 rounded-lg bg-surface-container-low text-body-sm outline-none focus:ring-2 focus:ring-primary/20" placeholder="Soru metni..." value="${esc(prefill?.question_text || "")}" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="text" class="eq-a px-3 py-1.5 rounded-lg bg-surface-container-low text-body-sm outline-none" placeholder="A şıkkı" value="${esc(prefill?.opt_a || "")}" />
+          <input type="text" class="eq-b px-3 py-1.5 rounded-lg bg-surface-container-low text-body-sm outline-none" placeholder="B şıkkı" value="${esc(prefill?.opt_b || "")}" />
+          <input type="text" class="eq-c px-3 py-1.5 rounded-lg bg-surface-container-low text-body-sm outline-none" placeholder="C şıkkı" value="${esc(prefill?.opt_c || "")}" />
+          <input type="text" class="eq-d px-3 py-1.5 rounded-lg bg-surface-container-low text-body-sm outline-none" placeholder="D şıkkı" value="${esc(prefill?.opt_d || "")}" />
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-1">
+          <div class="flex items-center gap-2">
+            <label class="text-label-sm font-semibold">Doğru Şık:</label>
+            <select class="eq-correct px-3 py-1 rounded-lg bg-surface-container-low text-secondary font-bold text-label-sm outline-none">
+              <option value="A" ${prefill?.correct_opt === "A" ? "selected" : ""}>A</option>
+              <option value="B" ${prefill?.correct_opt === "B" ? "selected" : ""}>B</option>
+              <option value="C" ${prefill?.correct_opt === "C" ? "selected" : ""}>C</option>
+              <option value="D" ${prefill?.correct_opt === "D" ? "selected" : ""}>D</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-label-sm font-semibold">Puan:</label>
+            <input type="number" class="eq-points w-20 px-2.5 py-1 rounded-lg bg-surface-container-low text-center text-label-md font-bold outline-none" min="1" value="${prefill?.points || 20}" />
+          </div>
+        </div>
+      `;
+      wrap.appendChild(block);
+    }
+
+    function importFromPoolToExam() {
+      if (!poolCache.length) {
+        showToast("Önce bu dersin soru havuzuna soru eklemelisiniz.", true);
+        return;
+      }
+      const wrap = document.getElementById("exam-question-drafts");
+      // Sadece boş bir taslak varsa temizle
+      const drafts = wrap.querySelectorAll(".exam-draft-item");
+      if (drafts.length === 1 && !drafts[0].querySelector(".eq-text").value.trim()) {
+        wrap.innerHTML = "";
+      }
+      const defaultPts = Math.max(1, Math.round(100 / poolCache.length));
+      poolCache.forEach(q => addExamQuestionDraft({ ...q, points: defaultPts }));
+      showToast(`Soru havuzundaki ${poolCache.length} soru sınav taslağına aktarıldı.`);
+    }
+
+    async function saveExam() {
+      const title = document.getElementById("exam-title").value.trim();
+      const duration = Number(document.getElementById("exam-duration").value);
+      const drafts = Array.from(document.querySelectorAll(".exam-draft-item"));
+
+      if (!title || !drafts.length) {
+        showToast("Sınav adı ve en az 1 soru eklemelisiniz.", true);
+        return;
+      }
+
+      const questions = drafts.map(d => ({
+        question_text: d.querySelector(".eq-text").value.trim(),
+        opt_a: d.querySelector(".eq-a").value.trim(),
+        opt_b: d.querySelector(".eq-b").value.trim(),
+        opt_c: d.querySelector(".eq-c").value.trim(),
+        opt_d: d.querySelector(".eq-d").value.trim(),
+        correct_opt: d.querySelector(".eq-correct").value,
+        points: Number(d.querySelector(".eq-points").value) || 10,
+      }));
+
+      if (questions.some(q => !q.question_text || !q.opt_a || !q.opt_b || !q.opt_c || !q.opt_d)) {
+        showToast("Lütfen tüm sınav sorularının metin ve şıklarını doldurun.", true);
+        return;
+      }
+
+      try {
+        await apiFetch(`/api/courses/${selectedCourseId}/exams`, {
+          method: "POST",
+          body: JSON.stringify({ title, duration_minutes: duration, questions }),
+        });
+        document.getElementById("exam-title").value = "";
+        document.getElementById("exam-question-drafts").innerHTML = "";
+        addExamQuestionDraft();
+        showToast("Sınav başarıyla oluşturuldu ve yayınlandı.");
+        loadExams();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function loadExams() {
+      try {
+        const list = await apiFetch(`/api/courses/${selectedCourseId}/exams`);
+        document.getElementById("metric-exam-count").textContent = list.length;
+        const el = document.getElementById("exams-list-container");
+
+        if (!list.length) {
+          el.innerHTML = `<div class="p-6 rounded-xl bg-surface-container-low text-center text-on-surface-variant">Bu ders için henüz sınav oluşturulmamış.</div>`;
+          return;
+        }
+
+        el.innerHTML = list.map(ex => `
+          <div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  ${ex.is_active
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm font-bold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Aktif</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-bold">Pasif</span>`
+                  }
+                  <span class="text-caption text-on-surface-variant font-semibold">${ex.duration_minutes} Dakika</span>
+                </div>
+                <h4 class="text-title-md font-bold text-on-surface mt-1">${esc(ex.title)}</h4>
+              </div>
+              <span class="text-caption text-on-surface-variant">#${ex.id}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-surface-container-highest">
+              <button onclick="viewExamResults(${ex.id}, '${esc(ex.title).replaceAll("'", "\\'")}')" class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-sm font-semibold hover:bg-primary transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                Sonuçları İncele
+              </button>
+              <div class="flex items-center gap-1">
+                <button onclick="toggleExam(${ex.id})" class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-label-sm font-semibold hover:bg-surface-container-highest transition-colors">
+                  ${ex.is_active ? "Pasife Al" : "Aktifleştir"}
+                </button>
+                <button onclick="deleteExam(${ex.id})" class="p-1.5 rounded-lg bg-surface-container-high text-on-surface hover:text-error hover:bg-error-container/40 transition-colors" title="Sınavı Sil">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function toggleExam(examId) {
+      try {
+        await apiFetch(`/api/exams/${examId}/toggle-active`, { method: "PATCH" });
+        showToast("Sınav durumu güncellendi.");
+        loadExams();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function deleteExam(examId) {
+      if (!confirm("Bu sınavı ve tüm öğrenci sonuçlarını silmek istiyor musunuz?")) return;
+      try {
+        await apiFetch(`/api/exams/${examId}`, { method: "DELETE" });
+        document.getElementById("results-table-container").classList.add("hidden");
+        showToast("Sınav silindi.");
+        loadExams();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function viewExamResults(examId, title) {
+      try {
+        currentExamResults = await apiFetch(`/api/exams/${examId}/results`);
+        const wrap = document.getElementById("results-table-container");
+        wrap.classList.remove("hidden");
+        document.getElementById("results-exam-title").textContent = `Öğrenci Sınav Sonuçları (${title})`;
+        document.getElementById("results-search-input").value = "";
+
+        if (currentExamResults.length) {
+          const avg = (currentExamResults.reduce((sum, r) => sum + (r.max_score ? (r.score / r.max_score) * 100 : 0), 0) / currentExamResults.length).toFixed(1);
+          document.getElementById("results-exam-summary").innerHTML = `Katılım: <strong>${currentExamResults.length} Öğrenci</strong> • Ortalama Başarı: <strong class="text-primary">%${avg}</strong>`;
+        } else {
+          document.getElementById("results-exam-summary").textContent = "Henüz bu sınava katılan öğrenci yok.";
+        }
+
+        renderExamResultsTable();
+        wrap.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function renderExamResultsTable() {
+      const q = (document.getElementById("results-search-input").value || "").toLowerCase().trim();
+      const rows = currentExamResults.filter(r =>
+        !q || `${r.student_name} ${r.student_email}`.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("results-tbody");
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-on-surface-variant">Gösterilecek sınav sonucu bulunmuyor.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const pct = r.max_score ? (r.score / r.max_score) * 100 : 0;
+        const scoreCls = pct >= 70
+          ? "bg-secondary-container/50 text-on-secondary-container"
+          : pct >= 50
+            ? "bg-tertiary-fixed text-on-tertiary-fixed"
+            : "bg-error-container/60 text-error";
+        return `
+          <tr class="hover:bg-surface-container transition-colors">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-label-sm">
+                  ${getInitials(r.student_name)}
+                </div>
+                <span class="font-semibold text-on-surface">${esc(r.student_name)}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-on-surface-variant">${esc(r.student_email)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-full font-bold text-label-sm ${scoreCls}">${r.score} / ${r.max_score}</span>
+            </td>
+            <td class="py-3 px-4 font-medium">
+              <span class="text-secondary font-bold">${r.correct_count} D</span> / <span class="text-error font-bold">${r.wrong_count} Y</span>
+            </td>
+            <td class="py-3 px-4 text-on-surface-variant">${new Date(r.submitted_at).toLocaleString("tr-TR")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
